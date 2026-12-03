@@ -90,13 +90,20 @@
       conEyebrow: "Contact · ဆက်သွယ်ရန်",
       conTitle: "ဆေးဝါးမှာယူရန်နှင့် ကိုယ်စားလှယ် ဆက်သွယ်ရန်",
       conSubtitle: "လက်လီ/လက္ကား ဝယ်ယူလိုသူများနှင့် ဆေးဆိုင်များအနေဖြင့် အောက်ပါ Form မှတစ်ဆင့် ဆက်သွယ်စုံစမ်းနိုင်ပါသည်။",
+      contactTrustAddr: "မောရိယ ဆေးတိုက် · ၇၅ လမ်း၊ ၃၂ လမ်းနှင့် ၃၃ လမ်းကြား၊ Mawragyi Quarter၊ မန္တလေးမြို့",
       hostingTipTitle: "mauriya.com ခဏခဏ မကျစေရန် အကြံပြုချက်",
       hostingTipBody:
         "ဤ Static ဖိုင်များ (index.html, styles.css, app.js) ကို Cloudflare Pages, Netlify, သို့မဟုတ် GitHub Pages ပေါ်တွင် တင်၍ mauriya.com Domain ချိတ်ဆက်ပါက Shared Hosting Server ကျခြင်းနှင့် StatCounter broken link ပြဿနာများ လုံးဝကင်းဝေးသွားပါမည်။",
       formName: "အမည် / ဆိုင်အမည် (Name)",
+      formNamePh: "ဥပမာ - ဦးအောင် / ရွှေမြန်မာ ဆေးဆိုင်",
       formPhone: "ဖုန်းနံပါတ် သို့မဟုတ် Email",
+      formPhonePh: "09-xxxxxxxxx or name@example.com",
       formType: "ဆက်သွယ်လိုသည့် အကြောင်းအရာ",
+      optWholesale: "လက္ကား ကိုယ်စားလှယ် မှာယူရန် (Wholesale)",
+      optRetail: "လက်လီ စုံစမ်းဝယ်ယူရန် (Retail Customer)",
+      optOverseas: "ပြည်ပသို့ မှာယူတင်ပို့ရန် (Overseas Inquiry)",
       formMsg: "မေးမြန်းလိုသည့် အသေးစိတ်",
+      formMsgPh: "လိုအပ်သော ထုတ်ကုန်အမျိုးအစားနှင့် အရေအတွက်ကို ရေးသားပါ...",
       formSubmit: "မက်ဆေ့ချ် ပေးပို့မည်",
       footerAddr: "မောရိယ ဆေးတိုက် · ၇၅ လမ်း၊ ၃၂ လမ်းနှင့် ၃၃ လမ်းကြား၊ Mawragyi Quarter၊ မန္တလေးမြို့ · Reg: NO - 0601 Y 2779",
       footerNavH: "မီနူး (Menu)",
@@ -183,13 +190,20 @@
       conEyebrow: "Contact · Inquiries",
       conTitle: "Order Inquiries & Wholesale Distribution",
       conSubtitle: "Retail customers, pharmacies, and distributors can submit requests directly below.",
+      contactTrustAddr: "Mauriya Medicine House · 75th Street, between 32nd and 33rd Streets, Mawragyi Quarter, Mandalay",
       hostingTipTitle: "How to Keep mauriya.com Online 24/7",
       hostingTipBody:
         "Deploy these pure static files (index.html, styles.css, app.js) to Cloudflare Pages, Netlify, or GitHub Pages and point mauriya.com DNS there—eliminating shared-host crashes and broken StatCounter links permanently.",
       formName: "Your Name / Pharmacy Name",
+      formNamePh: "e.g., U Aung / Shwe Myanmar Pharmacy",
       formPhone: "Phone Number or Email",
+      formPhonePh: "09-xxxxxxxxx or name@example.com",
       formType: "Inquiry Type",
+      optWholesale: "Wholesale Distributor Order (Wholesale)",
+      optRetail: "Retail Purchase Inquiry (Retail Customer)",
+      optOverseas: "International / Overseas Order (Overseas Inquiry)",
       formMsg: "Order or Inquiry Details",
+      formMsgPh: "Please enter the product types and quantities you need...",
       formSubmit: "Send Message",
       footerAddr: "Mauriya Medicine House · 75th Street, between 32nd and 33rd Streets, Mawragyi Quarter, Mandalay · Reg: NO - 0601 Y 2779",
       footerNavH: "Menu",
@@ -211,6 +225,12 @@
         } else {
           el.textContent = dict[key];
         }
+      }
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      if (dict[key] !== undefined) {
+        el.setAttribute("placeholder", dict[key]);
       }
     });
     const langLabel = document.getElementById("lang-label");
