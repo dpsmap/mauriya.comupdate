@@ -91,8 +91,6 @@
       conTitle: "ဆေးဝါးမှာယူရန်နှင့် ကိုယ်စားလှယ် ဆက်သွယ်ရန်",
       conSubtitle: "လက်လီ/လက္ကား ဝယ်ယူလိုသူများနှင့် ဆေးဆိုင်များအနေဖြင့် အောက်ပါ Form မှတစ်ဆင့် ဆက်သွယ်စုံစမ်းနိုင်ပါသည်။",
       contactTrustAddr: "မောရိယ ဆေးတိုက် · ၇၅ လမ်း၊ ၃၂ လမ်းနှင့် ၃၃ လမ်းကြား၊ Mawragyi Quarter၊ မန္တလေးမြို့",
-      contactTrustPhone: "ဖုန်း: (95-2) 33570, 65336 · စက်ရုံ: (95-2) 70055, 53973 · Viber: 09-670-520-329",
-      contactTrustWeb: "E-mail: Mauriya@myanmar.com.mm · Website: www.mauriya.com",
       hostingTipTitle: "mauriya.com ခဏခဏ မကျစေရန် အကြံပြုချက်",
       hostingTipBody:
         "ဤ Static ဖိုင်များ (index.html, styles.css, app.js) ကို Cloudflare Pages, Netlify, သို့မဟုတ် GitHub Pages ပေါ်တွင် တင်၍ mauriya.com Domain ချိတ်ဆက်ပါက Shared Hosting Server ကျခြင်းနှင့် StatCounter broken link ပြဿနာများ လုံးဝကင်းဝေးသွားပါမည်။",
@@ -193,8 +191,6 @@
       conTitle: "Order Inquiries & Wholesale Distribution",
       conSubtitle: "Retail customers, pharmacies, and distributors can submit requests directly below.",
       contactTrustAddr: "Mauriya Medicine House · 75th Street, between 32nd and 33rd Streets, Mawragyi Quarter, Mandalay",
-      contactTrustPhone: "Phone: (95-2) 33570, 65336 · Factory: (95-2) 70055, 53973 · Viber: 09-670-520-329",
-      contactTrustWeb: "E-mail: Mauriya@myanmar.com.mm · Website: www.mauriya.com",
       hostingTipTitle: "How to Keep mauriya.com Online 24/7",
       hostingTipBody:
         "Deploy these pure static files (index.html, styles.css, app.js) to Cloudflare Pages, Netlify, or GitHub Pages and point mauriya.com DNS there—eliminating shared-host crashes and broken StatCounter links permanently.",
