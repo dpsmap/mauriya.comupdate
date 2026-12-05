@@ -89,22 +89,10 @@
       mapNote: "* External Map ကို Tab အသစ်ဖြင့် ဖွင့်ပေးမည်ဖြစ်သောကြောင့် mauriya.com စာမျက်နှာ နှေးကွေးခြင်း မရှိပါ။",
       conEyebrow: "Contact · ဆက်သွယ်ရန်",
       conTitle: "ဆေးဝါးမှာယူရန်နှင့် ကိုယ်စားလှယ် ဆက်သွယ်ရန်",
-      conSubtitle: "လက်လီ/လက္ကား ဝယ်ယူလိုသူများနှင့် ဆေးဆိုင်များအနေဖြင့် အောက်ပါ Form မှတစ်ဆင့် ဆက်သွယ်စုံစမ်းနိုင်ပါသည်။",
+      conSubtitle: "လက်လီ/လက္ကား ဝယ်ယူလိုသူများနှင့် ဆေးဆိုင်များအနေဖြင့် အောက်ပါ အချက်အလက်များမှတစ်ဆင့် ဆက်သွယ်စုံစမ်းနိုင်ပါသည်။",
       contactTrustAddr: "မောရိယ ဆေးတိုက် · ၇၅ လမ်း၊ ၃၂ လမ်းနှင့် ၃၃ လမ်းကြား၊ Mawragyi Quarter၊ မန္တလေးမြို့",
-      hostingTipTitle: "mauriya.com ခဏခဏ မကျစေရန် အကြံပြုချက်",
-      hostingTipBody:
-        "ဤ Static ဖိုင်များ (index.html, styles.css, app.js) ကို Cloudflare Pages, Netlify, သို့မဟုတ် GitHub Pages ပေါ်တွင် တင်၍ mauriya.com Domain ချိတ်ဆက်ပါက Shared Hosting Server ကျခြင်းနှင့် StatCounter broken link ပြဿနာများ လုံးဝကင်းဝေးသွားပါမည်။",
-      formName: "အမည် / ဆိုင်အမည် (Name)",
-      formNamePh: "ဥပမာ - ဦးအောင် / ရွှေမြန်မာ ဆေးဆိုင်",
-      formPhone: "ဖုန်းနံပါတ် သို့မဟုတ် Email",
-      formPhonePh: "09-xxxxxxxxx or name@example.com",
-      formType: "ဆက်သွယ်လိုသည့် အကြောင်းအရာ",
-      optWholesale: "လက္ကား ကိုယ်စားလှယ် မှာယူရန် (Wholesale)",
-      optRetail: "လက်လီ စုံစမ်းဝယ်ယူရန် (Retail Customer)",
-      optOverseas: "ပြည်ပသို့ မှာယူတင်ပို့ရန် (Overseas Inquiry)",
-      formMsg: "မေးမြန်းလိုသည့် အသေးစိတ်",
-      formMsgPh: "လိုအပ်သော ထုတ်ကုန်အမျိုးအစားနှင့် အရေအတွက်ကို ရေးသားပါ...",
-      formSubmit: "မက်ဆေ့ချ် ပေးပို့မည်",
+      contactTrustPhone: "Phone: (95-2) 33570, 65336 · Factory: (95-2) 70055, 53973",
+      contactTrustEmail: "E-mail: Mauriya@myanmar.com.mm",
       footerAddr: "မောရိယ ဆေးတိုက် · ၇၅ လမ်း၊ ၃၂ လမ်းနှင့် ၃၃ လမ်းကြား၊ Mawragyi Quarter၊ မန္တလေးမြို့ · Reg: NO - 0601 Y 2779",
       footerNavH: "မီနူး (Menu)",
       footerInfoH: "လမ်းညွှန်နှင့် ဆက်သွယ်ရန်",
@@ -189,29 +177,15 @@
       mapNote: "* Opens in a new tab so mauriya.com stays lightweight and fast.",
       conEyebrow: "Contact · Inquiries",
       conTitle: "Order Inquiries & Wholesale Distribution",
-      conSubtitle: "Retail customers, pharmacies, and distributors can submit requests directly below.",
+      conSubtitle: "Retail customers, pharmacies, and distributors can reach out directly using the details below.",
       contactTrustAddr: "Mauriya Medicine House · 75th Street, between 32nd and 33rd Streets, Mawragyi Quarter, Mandalay",
-      hostingTipTitle: "How to Keep mauriya.com Online 24/7",
-      hostingTipBody:
-        "Deploy these pure static files (index.html, styles.css, app.js) to Cloudflare Pages, Netlify, or GitHub Pages and point mauriya.com DNS there—eliminating shared-host crashes and broken StatCounter links permanently.",
-      formName: "Your Name / Pharmacy Name",
-      formNamePh: "e.g., U Aung / Shwe Myanmar Pharmacy",
-      formPhone: "Phone Number or Email",
-      formPhonePh: "09-xxxxxxxxx or name@example.com",
-      formType: "Inquiry Type",
-      optWholesale: "Wholesale Distributor Order (Wholesale)",
-      optRetail: "Retail Purchase Inquiry (Retail Customer)",
-      optOverseas: "International / Overseas Order (Overseas Inquiry)",
-      formMsg: "Order or Inquiry Details",
-      formMsgPh: "Please enter the product types and quantities you need...",
-      formSubmit: "Send Message",
+      contactTrustPhone: "Phone: (95-2) 33570, 65336 · Factory: (95-2) 70055, 53973",
+      contactTrustEmail: "E-mail: Mauriya@myanmar.com.mm",
       footerAddr: "Mauriya Medicine House · 75th Street, between 32nd and 33rd Streets, Mawragyi Quarter, Mandalay · Reg: NO - 0601 Y 2779",
       footerNavH: "Menu",
       footerInfoH: "Location & Contact",
     }
   };
-
-  let activeTargetKey = "households";
 
   function applyLanguage(lang) {
     currentLang = lang;
@@ -225,12 +199,6 @@
         } else {
           el.textContent = dict[key];
         }
-      }
-    });
-    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-      const key = el.getAttribute("data-i18n-placeholder");
-      if (dict[key] !== undefined) {
-        el.setAttribute("placeholder", dict[key]);
       }
     });
     const langLabel = document.getElementById("lang-label");
@@ -273,44 +241,6 @@
     });
   }
 
-  function initContactForm() {
-    const form = document.getElementById("contact-form");
-    const feedback = document.getElementById("contact-feedback");
-    if (!form || !feedback) return;
-
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = (document.getElementById("c-name")?.value || "").trim();
-      const contact = (document.getElementById("c-contact")?.value || "").trim();
-
-      if (!name || !contact) {
-        feedback.className = "form-feedback is-error";
-        feedback.textContent =
-          currentLang === "my"
-            ? "ကျေးဇူးပြု၍ အမည်နှင့် ဖုန်းနံပါတ် (သို့) Email ကို ဖြည့်စွက်ပါ။"
-            : "Please enter your name and a valid phone number or email.";
-        return;
-      }
-
-      const type = document.getElementById("c-type")?.value || "";
-      const msg = (document.getElementById("c-msg")?.value || "").trim();
-
-      const subject = encodeURIComponent(`MAURIYA Inquiry (${type}) - ${name}`);
-      const body = encodeURIComponent(
-        `Name / Pharmacy: ${name}\nPhone / Email: ${contact}\nInquiry Type: ${type}\n\nDetails:\n${msg}`
-      );
-
-      window.location.href = `mailto:Mauriya@myanmar.com.mm?subject=${subject}&body=${body}`;
-
-      feedback.className = "form-feedback is-success";
-      feedback.textContent =
-        currentLang === "my"
-          ? `ကျေးဇူးတင်ပါသည် ${name}။ Mauriya@myanmar.com.mm သို့ Email ပေးပို့ရန် ဖွင့်ပေးပြီးဖြစ်ပါသည်။`
-          : `Thank you, ${name}. Opening your email client to send to Mauriya@myanmar.com.mm.`;
-      form.reset();
-    });
-  }
-
   document.addEventListener("DOMContentLoaded", () => {
     const langBtn = document.getElementById("lang-toggle");
     if (langBtn) {
@@ -321,7 +251,6 @@
 
     initMobileNav();
     initProductFilter();
-    initContactForm();
     applyLanguage("my");
   });
 })();
