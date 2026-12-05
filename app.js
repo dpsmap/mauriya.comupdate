@@ -292,11 +292,21 @@
         return;
       }
 
+      const type = document.getElementById("c-type")?.value || "";
+      const msg = (document.getElementById("c-msg")?.value || "").trim();
+
+      const subject = encodeURIComponent(`MAURIYA Inquiry (${type}) - ${name}`);
+      const body = encodeURIComponent(
+        `Name / Pharmacy: ${name}\nPhone / Email: ${contact}\nInquiry Type: ${type}\n\nDetails:\n${msg}`
+      );
+
+      window.location.href = `mailto:Mauriya@myanmar.com.mm?subject=${subject}&body=${body}`;
+
       feedback.className = "form-feedback is-success";
       feedback.textContent =
         currentLang === "my"
-          ? `ကျေးဇူးတင်ပါသည် ${name}။ သင့်ဆက်သွယ်မှု (${contact}) ကို မှတ်တမ်းတင်ပြီးဖြစ်ပါသည်။`
-          : `Thank you, ${name}. Your inquiry (${contact}) has been recorded.`;
+          ? `ကျေးဇူးတင်ပါသည် ${name}။ Mauriya@myanmar.com.mm သို့ Email ပေးပို့ရန် ဖွင့်ပေးပြီးဖြစ်ပါသည်။`
+          : `Thank you, ${name}. Opening your email client to send to Mauriya@myanmar.com.mm.`;
       form.reset();
     });
   }
