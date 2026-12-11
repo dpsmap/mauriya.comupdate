@@ -91,10 +91,9 @@
       conTitle: "ဆေးဝါးမှာယူရန်နှင့် ကိုယ်စားလှယ် ဆက်သွယ်ရန်",
       conSubtitle: "လက်လီ/လက္ကား ဝယ်ယူလိုသူများနှင့် ဆေးဆိုင်များအနေဖြင့် အောက်ပါ Form မှတစ်ဆင့် ဆက်သွယ်စုံစမ်းနိုင်ပါသည်။",
       contactTrustAddr: "မောရိယ ဆေးတိုက် · ၇၅ လမ်း၊ ၃၂ လမ်းနှင့် ၃၃ လမ်းကြား၊ Mawragyi Quarter၊ မန္တလေးမြို့",
-      contactTrustPhone: "Phone: (95-2) 33570, 65336 · Factory: (95-2) 70055, 53973",
-      contactTrustEmail: "E-mail: Mauriya@myanmar.com.mm · Website: www.mauriya.com",
-      contactTrustFounder: "(SAYAGYI U BA HTAY) · Daughter Daw Htay Htay Khaing (Cer. T.Med.P, Refresher Course in T.Med (Mdy))",
-      contactTrustClinic: "INDIGENOUS CLINIC AND MAURIYA PHARMACY · MAURIYA MEDICINE HOUSE",
+      hostingTipTitle: "mauriya.com ခဏခဏ မကျစေရန် အကြံပြုချက်",
+      hostingTipBody:
+        "ဤ Static ဖိုင်များ (index.html, styles.css, app.js) ကို Cloudflare Pages, Netlify, သို့မဟုတ် GitHub Pages ပေါ်တွင် တင်၍ mauriya.com Domain ချိတ်ဆက်ပါက Shared Hosting Server ကျခြင်းနှင့် StatCounter broken link ပြဿနာများ လုံးဝကင်းဝေးသွားပါမည်။",
       formName: "အမည် / ဆိုင်အမည် (Name)",
       formNamePh: "ဥပမာ - ဦးအောင် / ရွှေမြန်မာ ဆေးဆိုင်",
       formPhone: "ဖုန်းနံပါတ် သို့မဟုတ် Email",
@@ -192,10 +191,9 @@
       conTitle: "Order Inquiries & Wholesale Distribution",
       conSubtitle: "Retail customers, pharmacies, and distributors can submit requests directly below.",
       contactTrustAddr: "Mauriya Medicine House · 75th Street, between 32nd and 33rd Streets, Mawragyi Quarter, Mandalay",
-      contactTrustPhone: "Phone: (95-2) 33570, 65336 · Factory: (95-2) 70055, 53973",
-      contactTrustEmail: "E-mail: Mauriya@myanmar.com.mm · Website: www.mauriya.com",
-      contactTrustFounder: "(SAYAGYI U BA HTAY) · Daughter Daw Htay Htay Khaing (Cer. T.Med.P, Refresher Course in T.Med (Mdy))",
-      contactTrustClinic: "INDIGENOUS CLINIC AND MAURIYA PHARMACY · MAURIYA MEDICINE HOUSE",
+      hostingTipTitle: "How to Keep mauriya.com Online 24/7",
+      hostingTipBody:
+        "Deploy these pure static files (index.html, styles.css, app.js) to Cloudflare Pages, Netlify, or GitHub Pages and point mauriya.com DNS there—eliminating shared-host crashes and broken StatCounter links permanently.",
       formName: "Your Name / Pharmacy Name",
       formNamePh: "e.g., U Aung / Shwe Myanmar Pharmacy",
       formPhone: "Phone Number or Email",
@@ -212,6 +210,8 @@
       footerInfoH: "Location & Contact",
     }
   };
+
+  let activeTargetKey = "households";
 
   function applyLanguage(lang) {
     currentLang = lang;
@@ -278,10 +278,19 @@
     const feedback = document.getElementById("contact-feedback");
     if (!form || !feedback) return;
 
-    form.addEventListener("submit", (e) => {
+    if (window.emailjs) {
+      emailjs.init({
+        publicKey: "-NuZJ65NhvDmgIvNh",
+      });
+    }
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
+
       const name = (document.getElementById("c-name")?.value || "").trim();
       const contact = (document.getElementById("c-contact")?.value || "").trim();
+      const type = (document.getElementById("c-type")?.value || "").trim();
+      const msg = (document.getElementById("c-msg")?.value || "").trim();
 
       if (!name || !contact) {
         feedback.className = "form-feedback is-error";
@@ -292,12 +301,34 @@
         return;
       }
 
-      feedback.className = "form-feedback is-success";
+      feedback.className = "form-feedback";
       feedback.textContent =
         currentLang === "my"
-          ? `ကျေးဇူးတင်ပါသည် ${name}။ သင့်အချက်အလက်များကို လက်ခံရရှိပါပြီ။`
-          : `Thank you, ${name}. Your inquiry details have been recorded.`;
-      form.reset();
+          ? "မက်ဆေ့ချ် ပေးပို့နေပါသည်..."
+          : "Sending message...";
+
+      try {
+        await emailjs.send("service_iv7j4sl", "template_adlff4t", {
+          name: name,
+          email: contact,
+          inquiry_type: type || "General",
+          message: msg,
+        });
+
+        feedback.className = "form-feedback is-success";
+        feedback.textContent =
+          currentLang === "my"
+            ? `ကျေးဇူးတင်ပါသည် ${name}။ သင့်မက်ဆေ့ချ်ကို ပေးပို့ပြီးပါပြီ။`
+            : `Thank you, ${name}. Your message has been sent.`;
+        form.reset();
+      } catch (error) {
+        console.error("EmailJS Error:", error);
+        feedback.className = "form-feedback is-error";
+        feedback.textContent =
+          currentLang === "my"
+            ? "ပေးပို့ရာတွင် အခက်အခဲရှိနေပါသည်။ ခဏကြာမှ ထပ်မံကြိုးစားကြည့်ပါ။"
+            : "Unable to send message right now. Please try again later.";
+      }
     });
   }
 
