@@ -1,6 +1,6 @@
 /* ==========================================================================
    MAURIYA — Traditional Myanmar Medicine Production (mauriya.com)
-   Vanilla JS Controller: Bilingual (MM/EN), Products
+   Vanilla JS Controller: Bilingual (MM/EN), Products, Web3Forms Contact
    ========================================================================== */
 
 (function () {
@@ -211,8 +211,6 @@
     }
   };
 
-  let activeTargetKey = "households";
-
   function applyLanguage(lang) {
     currentLang = lang;
     document.documentElement.lang = lang === "my" ? "my" : "en";
@@ -278,12 +276,6 @@
     const feedback = document.getElementById("contact-feedback");
     if (!form || !feedback) return;
 
-    if (window.emailjs) {
-      emailjs.init({
-        publicKey: "-NuZJ65NhvDmgIvNh",
-      });
-    }
-
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
@@ -308,27 +300,42 @@
           : "Sending message...";
 
       try {
-        await emailjs.send("service_iv7j4sl", "template_adlff4t", {
-          name: name,
-          email: contact,
-          inquiry_type: type || "General",
-          message: msg,
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            access_key: "205cc94c-2513-47c6-842f-c0471d158e06",
+            subject: `MAURIYA Inquiry (${type || "General"}) - ${name}`,
+            from_name: "MAURIYA Website",
+            name: name,
+            contact_info: contact,
+            inquiry_type: type || "General",
+            message: msg,
+          }),
         });
 
-        feedback.className = "form-feedback is-success";
-        feedback.textContent =
-          currentLang === "my"
-            ? `ကျေးဇူးတင်ပါသည် ${name}။ သင့်မက်ဆေ့ချ်ကို ပေးပို့ပြီးပါပြီ။`
-            : `Thank you, ${name}. Your message has been sent.`;
-        form.reset();
-     } catch (error) {
-        console.error("EmailJS Error:", error);
-        const detail = error?.text || error?.message || JSON.stringify(error);
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          feedback.className = "form-feedback is-success";
+          feedback.textContent =
+            currentLang === "my"
+              ? `ကျေးဇူးတင်ပါသည် ${name}။ သင့်မက်ဆေ့ချ်ကို ပေးပို့ပြီးပါပြီ။`
+              : `Thank you, ${name}. Your message has been sent.`;
+          form.reset();
+        } else {
+          throw new Error(result.message || "Submission failed");
+        }
+      } catch (error) {
+        console.error("Web3Forms Error:", error);
         feedback.className = "form-feedback is-error";
         feedback.textContent =
           currentLang === "my"
-            ? `ပေးပို့ရာတွင် အခက်အခဲရှိနေပါသည် (${detail})။`
-            : `Unable to send message (${detail}).`;
+            ? "ပေးပို့ရာတွင် အခက်အခဲရှိနေပါသည်။ ခဏကြာမှ ထပ်မံကြိုးစားကြည့်ပါ။"
+            : "Unable to send message right now. Please try again later.";
       }
     });
   }
