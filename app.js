@@ -321,13 +321,14 @@
             ? `ကျေးဇူးတင်ပါသည် ${name}။ သင့်မက်ဆေ့ချ်ကို ပေးပို့ပြီးပါပြီ။`
             : `Thank you, ${name}. Your message has been sent.`;
         form.reset();
-      } catch (error) {
+     } catch (error) {
         console.error("EmailJS Error:", error);
+        const detail = error?.text || error?.message || JSON.stringify(error);
         feedback.className = "form-feedback is-error";
         feedback.textContent =
           currentLang === "my"
-            ? "ပေးပို့ရာတွင် အခက်အခဲရှိနေပါသည်။ ခဏကြာမှ ထပ်မံကြိုးစားကြည့်ပါ။"
-            : "Unable to send message right now. Please try again later.";
+            ? `ပေးပို့ရာတွင် အခက်အခဲရှိနေပါသည် (${detail})။`
+            : `Unable to send message (${detail}).`;
       }
     });
   }
